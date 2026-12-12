@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSS SOULMATE TEST ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #17002f, #650052, #bd176e);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    padding: 27px 22px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #ffd9ed;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #ff4c9b;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.13);
+    border-radius: 18px;
+}
+
+.result h2 {
+    color: #ffb6da;
+}
+
+.match-name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #fff2a6;
+    overflow-wrap: anywhere;
+}
+
+.heart {
+    font-size: 45px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.small {
+    font-size: 11px;
+    color: #f8d9ed;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+#shareButton {
+    background: #8d54ff;
+}
+
+#againButton {
+    background: #34304d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💗 MSS SOULMATE TEST 💗</h1>
+
+    <p class="subtitle">
+        One name. One mystery. One unexpected match!
+    </p>
+
+    <div id="quiz">
+
+        <input
+            type="text"
+            id="personName"
+            placeholder="Enter your name"
+            maxlength="40"
+            required
+        >
+
+        <input
+            type="number"
+            id="personAge"
+            placeholder="Enter your age"
+            min="1"
+            max="120"
+            required
+        >
+
+        <input
+            type="text"
+            id="movie"
+            placeholder="Your favourite movie"
+            maxlength="60"
+            required
+        >
+
+        <button onclick="findMatch()">
+            ❤️ FIND MY MATCH ❤️
+        </button>
+
+    </div>
+
+    <div class="result" id="result">
+
+        <div class="heart">💖</div>
+
+        <h2>YOUR SPECIAL MATCH IS</h2>
+
+        <div class="match-name" id="matchName"></div>
+
+        <p id="message"></p>
+
+        <button id="shareButton" onclick="shareResult()">
+            📲 SHARE MY RESULT
+        </button>
+
+        <button id="againButton" onclick="playAgain()">
+            🔄 TRY AGAIN
+        </button>
+
+    </div>
+
+    <p class="small">
+        This is a fictional entertainment quiz.
+        Results are generated for fun, not real compatibility.
+        Your entries are not uploaded or saved by this website.
+    </p>
+
+</div>
+
+<script>
+
+let currentResult = "";
+
+function normalize(name) {
+    return name
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+}
+
+function randomChoice(list) {
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+function getMatch(name) {
+
+    const cleanName = normalize(name);
+
+    // SPECIAL MATCHING RULES
+
+    // Batchala Keerthan and short name Keerthan
+    if (
+        cleanName === "batchala keerthan" ||
+        cleanName === "keerthan"
+    ) {
+        return "Rakshana";
+    }
+
+    // Rakshana
+    if (cleanName === "rakshana") {
+        return "Batchala Keerthan";
+    }
+
+    // Sri and Sri Sudharshan
+    if (
+        cleanName === "sri" ||
+        cleanName === "sri sudharshan"
+    ) {
+        return randomChoice(["Priya", "Swetha"]);
+    }
+
+    // OTHER NAMES GET A RANDOM RESULT
+
+    const candidates = [
+        "Priya",
+        "Swetha",
+        "Rakshana",
+        "Batchala Keerthan",
+        "Aaradhya",
+        "Ananya",
+        "Kavya",
+        "Varsha",
+        "Nithya",
+        "Harini",
+        "Meera",
+        "Divya",
+        "Aadhira",
+        "Sanjana",
+        "Ishita",
+        "Arjun",
+        "Adithya",
+        "Vishal",
+        "Karthik",
+        "Rahul"
+    ];
+
+    return randomChoice(candidates);
+}
+
+function findMatch() {
+
+    const name = document
+        .getElementById("personName")
+        .value.trim();
+
+    const age = Number(
+        document.getElementById("personAge").value
+    );
+
+    const movie = document
+        .getElementById("movie")
+        .value.trim();
+
+    if (!name || !age || !movie) {
+        alert("Please fill all three details!");
+        return;
+    }
+
+    if (age < 1 || age > 120) {
+        alert("Please enter a valid age!");
+        return;
+    }
+
+    currentResult = getMatch(name);
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("matchName").textContent =
+        currentResult;
+
+    document.getElementById("message").textContent =
+        name + ", your favourite movie is " + movie +
+        ". Your mystery match is " + currentResult + "! 🎉";
+
+}
+
+async function shareResult() {
+
+    const name = document
+        .getElementById("personName")
+        .value.trim();
+
+    const text =
+        "💗 MSS SOULMATE TEST 💗\n" +
+        name + "'s mystery match is " +
+        currentResult + "!\n\n" +
+        "Try the quiz yourself: " +
+        window.location.href;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "MSS SOULMATE TEST",
+                text: text
+            });
+        } catch (error) {
+            // Sharing cancelled
+        }
+    } else {
+        try {
+            await navigator.clipboard.writeText(text);
+            alert("Result copied! Send it to your friends.");
+        } catch (error) {
+            alert(text);
+        }
+    }
+}
+
+function playAgain() {
+
+    document.getElementById("quiz").style.display = "block";
+
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("personName").value = "";
+    document.getElementById("personAge").value = "";
+    document.getElementById("movie").value = "";
+
+    currentResult = "";
+
+}
+
+</script>
+
+</body>
+</html>
